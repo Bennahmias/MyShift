@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>שעון נוכחות - MyShift</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/nolan/64/time.png">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="header-row">
+            <!-- Export Icon (Top Left) -->
+            <button id="export-btn" class="icon-btn" aria-label="Export to Excel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </button>
+
+            <!-- Title & Date -->
+            <div class="header-center">
+                <h1 class="app-title">שעון נוכחות</h1>
+                <div id="current-date" class="date-display">--/--/----</div>
+            </div>
+
+            <!-- Spacer for balance -->
+            <div style="width: 24px;"></div>
+        </header>
+
+        <!-- Status Board -->
+        <div class="status-board">
+            <div id="current-clock" class="clock-display">00:00:00</div>
+            <div class="timer-display neumorphic-inset">
+                <span id="active-timer">00:00:00</span>
+                <div class="status-indicator" id="status-indicator"></div>
+            </div>
+            <div class="status-text" id="status-text">לא במשמרת</div>
+        </div>
+
+        <!-- Shift Type Selectors -->
+        <div class="controls-section">
+            <div class="shift-types">
+                <button class="neumorphic-btn shift-type-btn active" data-type="regular" id="type-regular">
+                    🏢 יום עבודה
+                </button>
+                <button class="neumorphic-btn shift-type-btn" data-type="vacation" id="type-vacation">
+                    🏖️ יום חופש
+                </button>
+                <button class="neumorphic-btn shift-type-btn" data-type="reserves" id="type-reserves">
+                    🪖 מילואים
+                </button>
+            </div>
+
+            <!-- Main Action Button -->
+            <button id="main-action-btn" class="neumorphic-btn main-btn">
+                <div class="btn-content">
+                    <span id="btn-text">כניסה למשמרת</span>
+                    <span id="btn-icon">▶</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="neumorphic-box stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">סה״כ שעות</span>
+                <span class="stat-value" id="total-hours">00:00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">מילואים</span>
+                <span class="stat-value" id="total-reserves">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">חופש</span>
+                <span class="stat-value" id="total-vacation">0</span>
+            </div>
+        </div>
+
+        <!-- History & Navigation -->
+        <div class="history-section">
+            <div class="month-nav">
+                <button id="prev-month-btn" class="nav-arrow">&#10094;</button>
+                <h3 id="month-display">...</h3>
+                <button id="next-month-btn" class="nav-arrow">&#10095;</button>
+            </div>
+
+            <button id="manual-add-btn" class="text-btn-blue">+ הוספה ידנית</button>
+
+            <ul id="shifts-list" class="shifts-list">
+                <!-- Shifts will be injected here -->
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Unified Shift Modal (Revised) -->
+    <div id="shift-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">משמרת חדשה</h3>
+
+            <label>סוג משמרת</label>
+            <select id="modal-type" class="neumorphic-input">
+                <option value="regular">יום עבודה</option>
+                <option value="vacation">יום חופש</option>
+                <option value="reserves">מילואים</option>
+            </select>
+
+            <!-- New Input Structure -->
+            <div class="datetime-group">
+                <label>התחלה</label>
+                <input type="datetime-local" id="edit-start-datetime" class="neumorphic-input">
+            </div>
+
+            <div class="datetime-group">
+                <label>סיום</label>
+                <input type="datetime-local" id="edit-end-datetime" class="neumorphic-input">
+            </div>
+
+            <div class="modal-actions">
+                <button id="modal-delete-btn" class="neumorphic-btn danger hidden">מחק</button>
+                <button id="modal-cancel-btn" class="neumorphic-btn">ביטול</button>
+                <button id="modal-save-btn" class="neumorphic-btn primary">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
